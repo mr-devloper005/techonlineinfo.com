@@ -1,3 +1,4 @@
+import { LatestArticlesSection } from '@/components/seo/crawl-links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Bookmark, Building2, Compass, FileText, Globe2, Image as ImageIcon, LayoutGrid, MapPin, Search, ShieldCheck, Tag, User } from 'lucide-react'
@@ -296,7 +297,7 @@ function EditorialHome({ primaryTask, articlePosts, supportTasks }: { primaryTas
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-semibold uppercase tracking-[0.12em]">
-              <Link href="/articles" className="text-violet-700 transition-colors hover:text-violet-900">
+              <Link href="/article" className="text-violet-700 transition-colors hover:text-violet-900">
                 All
               </Link>
               <span className="text-slate-300">·</span>
@@ -338,14 +339,14 @@ function EditorialHome({ primaryTask, articlePosts, supportTasks }: { primaryTas
           <aside className={`rounded-[2rem] p-6 sm:p-7 ${tone.panel}`}>
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Recommended</p>
-              <Link href="/articles" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
+              <Link href="/article" className="text-xs font-semibold text-violet-600 hover:text-violet-700">
                 View all
               </Link>
             </div>
             <div className="mt-5 space-y-5">
               {side.length ? (
                 side.map((post) => (
-                  <Link key={post.id} href={`/articles/${post.slug}`} className="group block border-b border-slate-200/80 pb-5 last:border-b-0 last:pb-0">
+                  <Link key={post.id} href={`/article/${post.slug}`} className="group block border-b border-slate-200/80 pb-5 last:border-b-0 last:pb-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">Editorial</p>
                     <h3 className="mt-2 text-lg font-semibold leading-snug text-slate-900 group-hover:text-violet-700">{post.title}</h3>
                     <p className={`mt-2 line-clamp-2 text-sm leading-7 ${tone.muted}`}>{post.summary || 'Long-form perspective with a calmer reading rhythm.'}</p>
@@ -383,7 +384,7 @@ function EditorialHome({ primaryTask, articlePosts, supportTasks }: { primaryTas
                 <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-slate-900 sm:text-4xl">{lead.title}</h2>
                 <p className={`mt-4 text-sm leading-8 ${tone.muted}`}>{lead.summary || 'A more deliberate lead story surface with room for a proper narrative setup.'}</p>
                 <Link
-                  href={`/articles/${lead.slug}`}
+                  href={`/article/${lead.slug}`}
                   className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-white/80 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm transition hover:border-violet-200 hover:shadow-md"
                 >
                   Read article
@@ -403,11 +404,11 @@ function EditorialHome({ primaryTask, articlePosts, supportTasks }: { primaryTas
           ))}
           {!supportTasks.length ? (
             <>
-              <Link href="/articles" className={`rounded-[1.8rem] p-6 ${tone.soft}`}>
+              <Link href="/article" className={`rounded-[1.8rem] p-6 ${tone.soft}`}>
                 <h3 className="text-xl font-semibold">Latest analysis</h3>
                 <p className={`mt-3 text-sm leading-7 ${tone.muted}`}>Browse fresh analysis and long-form stories published this week.</p>
               </Link>
-              <Link href="/articles" className={`rounded-[1.8rem] p-6 ${tone.soft}`}>
+              <Link href="/article" className={`rounded-[1.8rem] p-6 ${tone.soft}`}>
                 <h3 className="text-xl font-semibold">Editor picks</h3>
                 <p className={`mt-3 text-sm leading-7 ${tone.muted}`}>Read handpicked articles selected for depth, clarity, and practical value.</p>
               </Link>
@@ -632,6 +633,7 @@ export default async function HomePage() {
       {productKind === 'curation' ? (
         <CurationHome primaryTask={primaryTask} bookmarkPosts={bookmarkPosts} profilePosts={profilePosts} articlePosts={articlePosts} />
       ) : null}
+      <LatestArticlesSection />
       <Footer />
     </div>
   )
